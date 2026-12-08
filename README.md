@@ -54,7 +54,7 @@ Read the [DLV Insight Privacy Policy](https://app.dlvinsight.com/static/saas_pri
 
 Send an email to info@dlvinsight.com, or open an issue in this repository.
 
-Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [Telegram](https://t.me/dlvinsight), [YouTube](https://youtube.com/@dlvinsight) and [X](https://x.com/dlvinsight).
+Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [LinkedIn](https://www.linkedin.com/company/145559512), [Telegram](https://t.me/dlvinsight), [YouTube](https://youtube.com/@dlvinsight) and [X](https://x.com/dlvinsight).
 
 ## License
 
