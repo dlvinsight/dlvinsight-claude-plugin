@@ -1,8 +1,8 @@
 {
   "name": "dlv-insight",
   "displayName": "DLV Insight",
-  "version": "0.1.3",
-  "description": "Amazon seller profit analytics in Claude: P&L per product, ads, inventory, Buy Box, account health and listing changes from your DLV Insight account, plus analyst playbooks for profit, PPC, anomalies and account health.",
+  "version": "0.1.4",
+  "description": "Amazon seller profit analytics in Claude. Read your DLV Insight data: P&L per product, ads and search terms, inventory, Buy Box, listing changes, customer value and account health. Six analyst skills set up your account and explain profit changes, audit PPC, find anomalies, check account health and value repeat buyers.",
   "author": {
     "name": "DLV Insight",
     "url": "https://dlvinsight.com"
@@ -12,12 +12,20 @@
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "amazon",
-    "seller",
+    "amazon-seller",
+    "fba",
     "profit",
     "pnl",
+    "cogs",
     "ppc",
+    "amazon-ads",
     "inventory",
-    "analytics"
+    "analytics",
+    "ecommerce"
   ],
-  "privacyPolicyUrl": "https://app.dlvinsight.com/static/saas_privacy_policy.html"
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/dlvinsight/dlvinsight-claude-plugin#readme",
+  "supportUrl": "https://dlvinsight.com",
+  "privacyPolicyUrl": "https://app.dlvinsight.com/static/saas_privacy_policy.html",
+  "termsOfServiceUrl": "https://app.dlvinsight.com/static/saas_terms_of_service.html"
 }

@@ -1,3 +1,5 @@
+![DLV Insight logo](assets/icon.png)
+
 # DLV Insight plugin for Claude
 
 DLV Insight is a profit analytics platform for Amazon sellers. This plugin connects Claude to your DLV Insight account. Claude can then read your P&L per product, ads, inventory, Buy Box, listing changes and account health, and answer questions such as "why did my profit drop last week?".
