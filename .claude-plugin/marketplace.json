@@ -1,0 +1,15 @@
+{
+  "name": "dlvinsight",
+  "description": "Plugins from DLV Insight, the Amazon seller profit analytics platform.",
+  "owner": {
+    "name": "DLV Insight",
+    "url": "https://dlvinsight.com"
+  },
+  "plugins": [
+    {
+      "name": "dlv-insight",
+      "source": "./",
+      "description": "Amazon seller profit analytics from DLV Insight: the read-only DLV Insight connector and four analyst skills."
+    }
+  ]
+}

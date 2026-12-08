@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dlvinsight": {
+      "type": "http",
+      "url": "https://app.dlvinsight.com/mcp"
+    }
+  }
+}
