@@ -5,10 +5,11 @@ DLV Insight is a profit analytics platform for Amazon sellers. This plugin conne
 The plugin contains two parts:
 
 1. **The DLV Insight connector.** It is a remote MCP server at `https://app.dlvinsight.com/mcp`. All of its tools are read-only. They cannot change data in DLV Insight or on Amazon.
-2. **Five skills.** Each skill is an analyst playbook that uses the connector tools.
+2. **Six skills.** Each skill is an analyst playbook that uses the connector tools.
 
 | Skill | What it does |
 |---|---|
+| `dlv-getting-started` | Checks what is still missing in your setup and gives the link to the app page for the next step: organization, Amazon connection, COGS, product categories. Then it gives a first look at your profit. |
 | `dlv-profit-diagnosis` | Explains why profit, margin or sales changed, with a profit bridge line by line. |
 | `dlv-ppc-audit` | Audits Amazon Ads: wasted spend, search terms to negate or harvest, placements, campaigns and portfolios. |
 | `dlv-anomaly-sweep` | Reads the daily dashboards and returns only the critical anomalies, with the owner and the next action. |
@@ -17,7 +18,7 @@ The plugin contains two parts:
 
 ## Requirements
 
-- A DLV Insight account with at least one connected Amazon seller account. Start at [dlvinsight.com](https://dlvinsight.com).
+- A DLV Insight account. If you have none, sign in creates one. Then run `/dlv-insight:dlv-getting-started`. It tells you how to connect your Amazon seller account and what to set up next.
 - An active DLV Insight plan or trial. Some tools also need a module, for example Ads or Account Health.
 
 ## Install
