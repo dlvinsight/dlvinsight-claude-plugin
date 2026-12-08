@@ -52,6 +52,8 @@ Read the [DLV Insight Privacy Policy](https://app.dlvinsight.com/static/saas_pri
 
 Send an email to info@dlvinsight.com, or open an issue in this repository.
 
+Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [Telegram](https://t.me/dlvinsight), [YouTube](https://youtube.com/@dlvinsight) and [X](https://x.com/dlvinsight).
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright DLV Insight. All rights reserved. You may install and use the plugin with your DLV Insight account. See [LICENSE](LICENSE).
