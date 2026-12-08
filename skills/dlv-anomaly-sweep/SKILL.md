@@ -7,7 +7,7 @@ description: "Walks the DLV Insight dashboards an operator opens every morning (
 
 Go through the dashboards the way a careful operator would, and come back with a short list of what needs a person today. Most of what the dashboards show is chronic or noise; the value of this sweep is in leaving that out.
 
-Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_daily_scorecard`, `get_scorecard_evidence`, `get_business_check`, `get_top_products`, `get_inventory_coverage`, `get_buy_box_status`, `get_listing_issues`, `get_account_health`). If they are missing, tell the user to connect DLV Insight first (in DLV Insight: Settings → AI Assistant) and stop. A tool that answers "no access" is skipped and named in the data notes; the sweep runs on what is left.
+Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_daily_scorecard`, `get_scorecard_evidence`, `get_business_check`, `get_top_products`, `get_inventory_coverage`, `get_buy_box_status`, `get_listing_issues`, `get_account_health`). If they are missing, the connector is not signed in or not added. With the DLV Insight plugin in Claude Code, tell the user to run `/mcp` and sign in to `dlvinsight`. Otherwise tell them to add the connector (in DLV Insight: Settings → AI Assistant). Then stop. A tool that answers "no access" is skipped and named in the data notes; the sweep runs on what is left.
 
 ## Voice
 
@@ -19,7 +19,7 @@ Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_daily_score
 ## Core rules
 
 1. **One call at a time.** The connector rate-limits bursts ("Too many requests. Retry in 1 s"). Call tools sequentially; on that error wait a second and retry once, then skip the step and say so.
-2. **Organization.** If a tool says the user belongs to several organizations, use the one the user or the schedule named, and pass `organization` on every call. Never sweep an organization nobody asked for.
+2. **Organization.** If a tool says the user belongs to several organizations, use the one the user (or the schedule) named. If nobody named one, ask which. Pass `organization` on every later call. Sweep only the organization that was named or picked.
 3. **Small pages.** Answers are large (a scorecard with 5 products per cell is ~50K characters). Use the limits given below; drill into one product or marketplace only when a finding needs proof.
 4. **Change over state.** A problem that has looked the same for weeks is not news. Prefer what moved: a scorecard value worse than the previous stored day, a Business Check finding first seen in the last 2 days, a Buy Box lost in the last 48 hours. Mention chronic problems only as a count, unless they got worse.
 5. **Rank by money or units at stake**, as the tools report them (`money_at_stake`, revenue at risk, units per day). Never add money across checks or currencies; the tools say when figures overlap.

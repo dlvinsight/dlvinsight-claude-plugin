@@ -16,16 +16,22 @@ Sponsored Brands (`sb`, `sbv`) and Display (`sd`) are judged here only; they hav
 
 ## B. Negate
 
-A term is a negate candidate when either:
-- clicks ≥ `min_clicks` (default 15) AND orders = 0 AND expected orders (clicks × CVR) ≥ 2, or
-- ACOS > 1.5 × BE AND clicks ≥ 2 × `min_clicks`.
+First add up each search term over all its campaign rows. Judge the total, then act per campaign.
+
+**No sales in any campaign.** Orders = 0 in the total. List by click tier: 10-49, 50-99, 100+. Count terms under 10 clicks on one line only. Action: negative EXACT in each campaign that spent on it, highest tier and spend first.
+
+**Sells in one campaign, wastes in another.** Orders > 0 in the total, but one campaign row has `min_clicks` (default 15) or more clicks and 0 orders. Action: negative EXACT only in the campaigns that do not sell. Keep it where it sells.
+
+**High ACoS.** Reference A = the window's non-branded ACoS. Bands A + 20 to A + 30, A + 30 to A + 40 and A + 40 or more points, each edge rounded to 10 points. A term needs `min_clicks` clicks to be listed. Action: if its ACoS is also above BE, bid down in its campaigns. Negate only if it is not relevant to the product.
+
+**Words that never sell.** A word in 3 or more no-sales terms, with 10 or more clicks in all, that is not in any term with an order or in a branded term. Numbers and common words are skipped. Action: suggest one negative PHRASE for the word, and list the terms it covers. Check each word by hand first: a size, gender, material or competitor brand is a good candidate, a product word is not.
+
+**CPC outliers.** Typical CPC = the median CPC of non-branded rows with 10+ clicks in the same match type (needs 5 rows). A row at 2 × or more is an outlier. Action: lower the bid on the keyword or target that triggered it.
 
 Do NOT negate:
 - the exact keyword itself in its own EXACT campaign (that is a bid problem: lower the bid),
-- branded terms (your brand, product names),
+- branded terms (the brand and product names from Step 0, matched as whole words),
 - terms whose clicks sit mostly in the last 7 days (attribution still open).
-
-Action: negative EXACT in the campaign that spent on it. If the same irrelevant word appears in many terms (a wrong size, gender, material, competitor brand), suggest one negative PHRASE for the word, and list the terms it covers.
 
 ## C. Harvest
 

@@ -1,13 +1,13 @@
 ---
 name: dlv-account-health
-description: "Runs a daily Amazon Account Health check from DLV Insight: account status, Account Health Rating (AHR), order defect rate, late shipment rate, cancellation, valid tracking and on-time delivery, every policy violation category and active warnings, each against Amazon's own target, rolled up to one red / amber / green verdict per account and marketplace with the issues to fix first. Use when the user asks about \"account health\", \"is my account ok\", \"AHR\", \"account health rating\", \"am I at risk of suspension\", \"order defect rate\", \"late shipment rate\", \"policy violations\", or a daily account check."
+description: "Runs a daily Amazon Account Health check from DLV Insight: account status, Account Health Rating (AHR), order defect rate, late shipment rate, cancellation, valid tracking and on-time delivery, every policy violation category and active warnings, each against Amazon's own target, rolled up to one red / amber / green verdict per account and marketplace with the issues to fix first. Use when the user asks whether an account is healthy or at risk of suspension, asks about one health metric (AHR, order defect rate, late shipment rate, a policy violation), or wants a daily account check."
 ---
 
 # DLV Insight Account Health Check
 
 A daily smoke alarm for the Amazon account. DLV Insight pulls Amazon's Account Health once a day per account and marketplace, scores every metric against Amazon's own target, and gives one verdict per account and marketplace. This skill reads that and comes back with the verdict and what to fix first.
 
-Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_account_health`). If they are missing, tell the user to connect DLV Insight first (in DLV Insight: Settings → AI Assistant) and stop. If `get_account_health` answers "no access", the Account Health module is not enabled for this organization: say so and stop.
+Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_account_health`). If they are missing, the connector is not signed in or not added. With the DLV Insight plugin in Claude Code, tell the user to run `/mcp` and sign in to `dlvinsight`. Otherwise tell them to add the connector (in DLV Insight: Settings → AI Assistant). Then stop. If `get_account_health` answers "no access", the Account Health module is not enabled for this organization: say so and stop.
 
 ## Voice
 
@@ -42,7 +42,7 @@ Check them in order of how fast they can hurt:
 
 ## Step 1. Scope
 
-`list_seller_accounts` → accounts and marketplaces. If the user named an account or a marketplace, use it; otherwise check all of them. If a tool says the user belongs to several organizations, use the one the user or the schedule named and pass `organization` on every call.
+`list_seller_accounts` → accounts and marketplaces. If the user named an account or a marketplace, use it; otherwise check all of them. If a tool says the user belongs to several organizations, use the one the user (or the schedule) named. If nobody named one, ask which. Pass `organization` on every later call.
 
 ## Step 2. Read
 

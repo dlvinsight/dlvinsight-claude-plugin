@@ -5,7 +5,7 @@ DLV Insight is a profit analytics platform for Amazon sellers. This plugin conne
 The plugin contains two parts:
 
 1. **The DLV Insight connector.** It is a remote MCP server at `https://app.dlvinsight.com/mcp`. All of its tools are read-only. They cannot change data in DLV Insight or on Amazon.
-2. **Four skills.** Each skill is an analyst playbook that uses the connector tools.
+2. **Five skills.** Each skill is an analyst playbook that uses the connector tools.
 
 | Skill | What it does |
 |---|---|
@@ -13,6 +13,7 @@ The plugin contains two parts:
 | `dlv-ppc-audit` | Audits Amazon Ads: wasted spend, search terms to negate or harvest, placements, campaigns and portfolios. |
 | `dlv-anomaly-sweep` | Reads the daily dashboards and returns only the critical anomalies, with the owner and the next action. |
 | `dlv-account-health` | Checks Amazon Account Health against Amazon's targets and gives one red, amber or green verdict per account and marketplace. |
+| `dlv-customer-value` | Tells what a buyer of each product is worth after 3, 6 and 12 months, and the ACoS that the first order can carry when repeat purchases count. |
 
 ## Requirements
 
@@ -29,6 +30,8 @@ claude plugin install dlv-insight@dlvinsight
 ```
 
 When Claude first calls a DLV Insight tool, your browser opens the DLV Insight sign-in page. Sign in and select the organization that Claude can read. Then ask, for example, "What is my profit this month?" or run `/dlv-insight:dlv-profit-diagnosis`.
+
+The connector also offers each skill as an MCP prompt with the same name. With the plugin installed, use the skill.
 
 If you already added the connector with `claude mcp add dlvinsight ...`, remove it with `claude mcp remove dlvinsight`. Otherwise Claude sees each tool two times.
 

@@ -7,7 +7,7 @@ description: "Diagnoses why Amazon profit, margin or sales changed using DLV Ins
 
 Explain what moved profit and why, the way DLV Insight's analysts do: a profit bridge that walks the P&L waterfall line by line, then advertising, then the products behind it. No conclusion until the bridge adds up.
 
-Requires the DLV Insight MCP connector (tools `list_seller_accounts`, `get_profit_summary`, `get_product_profit_report`, `get_ads_summary`, `get_ads_trend`, `get_ads_advertised_product_report`, `get_ads_campaign_report`). If they are missing, tell the user to connect DLV Insight first (in DLV Insight: Settings → AI Assistant) and stop.
+Requires the DLV Insight MCP connector (tools `list_seller_accounts`, `get_profit_summary`, `get_product_profit_report`, `explain_sales_change`, `get_ads_summary`, `get_ads_trend`, `get_ads_advertised_product_report`, `get_ads_campaign_report`). If they are missing, the connector is not signed in or not added. With the DLV Insight plugin in Claude Code, tell the user to run `/mcp` and sign in to `dlvinsight`. Otherwise tell them to add the connector (in DLV Insight: Settings → AI Assistant). Then stop.
 
 ## Voice
 
@@ -18,7 +18,7 @@ Requires the DLV Insight MCP connector (tools `list_seller_accounts`, `get_profi
 
 ## Step 0. Organization, accounts, marketplace
 
-1. Call `list_seller_accounts`. If it answers "belongs to several organizations", it lists the ids: ask which one (or use the one the user named) and pass `organization` on **every** later call.
+1. Call `list_seller_accounts`. If a tool says the user belongs to several organizations, use the one the user (or the schedule) named. If nobody named one, ask which. Pass `organization` on every later call. The answer lists the organization ids.
 2. Note each account's marketplace and currency. Marketplace filters take codes like `US`, `DE`, `UK`, `CA`.
 3. Money is converted to one currency (`currency`, default the organization's main currency). When the user asks about one marketplace, filter with `marketplaces: ["DE"]` and pass that marketplace's currency so numbers match Seller Central.
 4. `last_connected_at` is NOT data freshness. Never tell a user an account "has not synced" from it.
@@ -39,6 +39,7 @@ Rules:
 - Year over year only for months, YTD or events. Not for weeks or days.
 - One call can cover at most 400 days. For a longer trend, call per month.
 - **Always get context.** For a weekly or 14-day question, also pull the previous ~8 weeks, one call per week, and note whether the baseline or the current window is an outlier (best or worst week, a deal week, a holiday). If the baseline is an outlier, say so up front.
+- **Hold the price equal when it moved.** If the average price differs by 10% or more between window and baseline (a deal, a coupon, a price change), also find a recent week of the ~8-week context with an average price near the window's. Compare against that week too. Then say how much of the change is price and how much is the rest.
 - If a call times out, shorten the window and retry once.
 
 ## Step 2. Data quality guard
@@ -55,7 +56,8 @@ Details: `references/data-notes.md`.
 
 1. Save both raw `get_profit_summary` results as-is: `{"current": <window result>, "baseline": <baseline result>}` in `data.json`.
 2. If code execution is available, run:
-   `python3 scripts/profit_bridge.py data.json`
+   `python3 <this skill's folder>/scripts/profit_bridge.py data.json`
+   The script is in the `scripts/` folder next to this SKILL.md, not in the user's working folder.
    It prints sales, units, average price, the volume vs price split, every waterfall line's effect on profit, margins, TACOS and refund rate, and the reconciliation residuals. Without code execution, do the same math by hand with `references/metrics.md` and double-check it.
 3. The bridge must close: the listed effects plus the residual lines equal the net profit change. If they do not, you misread a field; fix it before answering.
 
@@ -63,7 +65,9 @@ What `net_profit` is: GM3 = net sales − COGS − refunds − Amazon fees − p
 
 ## Step 4. Product mix
 
-Call `get_product_profit_report` for the window and the baseline, same scope and currency:
+Start with `explain_sales_change` for the same two periods (period A = baseline, period B = window; each period at most 92 days; compare the same weekdays). One call gives a bridge of the sales change (products that fell, rose, are new or are gone, units against price), the groups that carry it, and for the top groups whether stock, Buy Box, traffic, price, promotions, listing edits, ads or search demand can explain it. Its sales include orders not yet shipped, so its totals differ a little from `get_profit_summary`. Use it for the "why" of sales, and the profit bridge for the money. A signal reported as `no_data` is not zero.
+
+Then call `get_product_profit_report` for the window and the baseline, same scope and currency, for the profit per product:
 - `group_by: "parent"` first: which families moved. Then `group_by: "sku"` with `skus` (or `search`) to drill into the families that carry the change.
 - Rows are ranked by sales and paged (`limit`, `next_offset`). `all_products_total` (first page, `group_by: "sku"`) is every product, listed or not. Do not sum a page and call it the total.
 - Product rows exclude storage fees and ads not tied to a product, so their profit is higher than `get_profit_summary`'s. Use the summary for the account bridge and the product rows for the mix.
@@ -74,7 +78,7 @@ Call `get_product_profit_report` for the window and the baseline, same scope and
 
 Do not stop at the first plausible cause. Check each one and say which are ruled out.
 
-**5.1 Volume vs price.** Sales change = units change × old price + price change × new units. Units down with price steady is demand or availability; price down with units up is a deal.
+**5.1 Volume vs price.** Sales change = units change × old price + price change × new units. Units down with price steady is demand or availability; price down with units up is a deal. For units down, use the signals of `explain_sales_change` (stock, Buy Box, traffic, conversion) to say which one, and say which signals it ruled out.
 
 **5.2 COGS %.** COGS / net sales moved? Check COGS coverage first (Step 2), then product mix toward lower-margin items, then a supplier cost update. GM1 margin is the tell.
 

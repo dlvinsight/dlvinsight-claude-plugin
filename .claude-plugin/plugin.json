@@ -1,7 +1,7 @@
 {
   "name": "dlv-insight",
   "displayName": "DLV Insight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Amazon seller profit analytics in Claude: P&L per product, ads, inventory, Buy Box, account health and listing changes from your DLV Insight account, plus analyst playbooks for profit, PPC, anomalies and account health.",
   "author": {
     "name": "DLV Insight",

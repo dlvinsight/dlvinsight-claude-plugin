@@ -7,7 +7,7 @@ description: "Audits Amazon Ads (Sponsored Products, Brands, Display) from DLV I
 
 Audit advertising the way DLV Insight's PPC team does: profit context first, then top down (account → portfolio → campaign → search term), and every flag turned into one concrete action.
 
-Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_profit_summary`, `get_ads_summary`, `get_ads_trend`, `get_ads_portfolio_report`, `get_ads_campaign_report`, `get_ads_search_term_report`, `get_ads_placement_report`, `get_ads_advertised_product_report`). If they are missing, tell the user to connect DLV Insight first (in DLV Insight: Settings → AI Assistant) and stop. `get_ppc_keyword_review` (playbook F) is optional: it needs the Keyword Tracker module, and the audit runs without it.
+Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_profit_summary`, `get_ads_summary`, `get_ads_trend`, `get_ads_portfolio_report`, `get_ads_campaign_report`, `get_ads_search_term_report`, `get_ads_placement_report`, `get_ads_advertised_product_report`). If they are missing, the connector is not signed in or not added. With the DLV Insight plugin in Claude Code, tell the user to run `/mcp` and sign in to `dlvinsight`. Otherwise tell them to add the connector (in DLV Insight: Settings → AI Assistant). Then stop. `get_ppc_keyword_review` (playbook F) is optional: it needs the Keyword Tracker module, and the audit runs without it.
 
 ## Voice
 
@@ -21,16 +21,20 @@ Requires the DLV Insight MCP connector (`list_seller_accounts`, `get_profit_summ
 1. **Break-even ACOS, not a target from the internet.** Break-even ACOS = profit before ads / net sales = (GM2 margin) from `get_profit_summary`. An ACOS above it loses money on every attributed sale. Compute it per marketplace when you can.
 2. **TACOS over ACOS for the account.** TACOS = ad spend / total net sales. ACOS can improve while TACOS rises: ads taking credit for sales that would have happened anyway.
 3. **7-day attribution.** Sales keep accruing for 7 days after a click. Exclude the last 7 days from any verdict on a term, or say the verdict is provisional. Spend is final; ACOS is overstated for the tail.
-4. **Enough data before a verdict.** A search term with fewer than ~15-20 clicks has not earned a verdict. Use the account's own CVR: expected orders = clicks × account CVR. Zero orders when ≥2 were expected is a signal; zero orders on 5 clicks is noise.
-5. **Scope is on every response.** Read `scope.accounts`, `marketplaces_filter`, `converted_to` and `ads_data_available`. Totals across several accounts and currencies are converted; say so. A window before `ads_data_available` has no data; that is coverage, not "no ads".
-6. **Organization.** If a tool says the user belongs to several organizations, ask which, and pass `organization` on every call.
-7. **Search terms, placements, keyword review = Sponsored Products only.** Amazon does not publish search terms or placements for Brands or Display. Judge SB and SD at campaign level.
+4. **Judge a search term on all its campaigns together.** Add up the term's rows over every campaign and match type first. "No sales" means 0 orders in the total. A term that sells in one campaign and wastes clicks in another is a separate list: negate it only where it does not sell.
+5. **Fixed click tiers for no-sales terms:** 10-49, 50-99 and 100+ clicks. Count terms under 10 clicks on one line and do not list them: too early to judge. Expected orders (clicks × account CVR) is context, not the threshold.
+6. **Branded terms are separate.** Ask for the brand and product names in Step 0. A term that holds one of them as whole words is branded. Never negate it on these rules. Report its spend and ACoS apart.
+7. **High ACoS starts from the non-branded ACoS.** The reference is the window's non-branded ACoS, because branded searches flatter a blended number. Bands: reference + 20, + 30 and + 40 points, each rounded to 10 points. Break-even ACOS (rule 1) still decides whether a term loses money.
+8. **Scope is on every response.** Read `scope.accounts`, `marketplaces_filter`, `converted_to` and `ads_data_available`. Totals across several accounts and currencies are converted; say so. A window before `ads_data_available` has no data; that is coverage, not "no ads".
+9. **Organization.** If a tool says the user belongs to several organizations, use the one the user (or the schedule) named. If nobody named one, ask which. Pass `organization` on every later call.
+10. **Search terms, placements, keyword review = Sponsored Products only.** Amazon does not publish search terms or placements for Brands or Display. Judge SB and SD at campaign level.
 
 ## Step 0. Scope
 
 1. `list_seller_accounts` → accounts, marketplaces, currencies.
 2. Pick the marketplace (the user's, or ask; default to the biggest by ad spend from `get_ads_summary`). Audit one marketplace at a time and pass its currency.
-3. Window: default the last 30 complete days ending 7+ days ago for term-level verdicts (e.g. from = today−37, to = today−8). For "this week" questions use the last full week and label it provisional.
+3. Ask for the brand and product names (rule 6) unless the user already gave them. Show the list you will use.
+4. Window: default the last 30 complete days ending 7+ days ago for term-level verdicts (e.g. from = today−37, to = today−8). For "this week" questions use the last full week and label it provisional.
 
 ## Step 1. Profit context
 
@@ -46,7 +50,7 @@ Run the ones that fit the question. For a general review run A → F in order. R
 
 **A. Portfolio and campaign triage.** `get_ads_portfolio_report`, then `get_ads_campaign_report` (`states: ["enabled"]`, sort by `cost`, `limit: 100`). Flag campaigns with spend and ACOS above break-even, campaigns with spend and zero orders, and budget-capped winners (ACOS well below break-even, high spend share).
 
-**B. Search terms to negate.** `get_ads_search_term_report` sorted by `cost`, `limit: 200`, page by narrowing (`campaign_id`, `search`, `match_types`) when `matching_terms` is larger. Negate candidates: clicks ≥ threshold and zero orders, or ACOS > 1.5 × break-even with enough clicks. Exact-match keywords that are the term itself are a bid problem, not a negation.
+**B. Search terms to negate.** `get_ads_search_term_report` sorted by `cost`, `limit: 200`, page by narrowing (`campaign_id`, `search`, `match_types`) when `matching_terms` is larger. Sum each term over its campaigns (rule 4). Lists: no sales in any campaign, by click tier; sells in one campaign and wastes in another; high ACoS by band; words that never sell (negative phrase candidates); CPC 2 × or more above the typical CPC of its match type. Exact-match keywords that are the term itself are a bid problem, not a negation.
 
 **C. Search terms to harvest.** Same pull. Harvest candidates: terms from BROAD, PHRASE or auto (match type not EXACT) with ≥2-3 orders and ACOS below break-even. Action: add as EXACT in a performance campaign and negate exact in the source campaign.
 
@@ -76,10 +80,10 @@ If it answers with no access, skip F, finish the rest of the audit, and say why 
 If code execution is available, save each raw `get_ads_search_term_report` response (one JSON per line or a JSON array) to `terms.json` and run:
 
 ```
-python3 scripts/search_terms.py terms.json --break-even-acos 0.25 [--min-clicks 15]
+python3 <this skill's folder>/scripts/search_terms.py terms.json --break-even-acos 0.25 --brand "acme,acme labs" [--min-clicks 15]
 ```
 
-It computes the account CVR, then prints negate candidates (with expected orders), harvest candidates, bid-down and bid-up exact terms, and a wasted-spend total. Sanity-check a few rows against the raw data before reporting. Without code execution, apply the same rules by hand.
+The script is in the `scripts/` folder next to this SKILL.md, not in the user's working folder. It sums each term over its campaigns, computes the account CVR, the non-branded reference ACoS and the typical CPC per match type. Then it prints the lists of B, harvest candidates, bid-down and bid-up exact terms, the branded total, and the no-sales spend. Sanity-check a few rows against the raw data before reporting. Without code execution, apply the same rules by hand.
 
 ## Step 4. Answer
 
@@ -88,7 +92,7 @@ It computes the account CVR, then prints negate candidates (with expected orders
 Verdict: <one sentence: profitable, over-spending, or starving winners>.
 
 **Do this week**
-1. Negate: <n terms, $ wasted>, top 5 listed with campaign.
+1. Negate: <n terms with no sales in any campaign, $ spent>, top 5 listed with campaign and click tier. Terms that sell elsewhere: negate only in the campaigns named. Words that never sell: suggest negative phrase, and list the terms each covers.
 2. Harvest: <n terms> into exact, top 5 listed.
 3. Placements: <campaigns and the modifier change>.
 4. Budget: <campaigns to raise or cut>.
@@ -96,7 +100,7 @@ Verdict: <one sentence: profitable, over-spending, or starving winners>.
 
 **Watch** <trends that are not yet actionable; review signals whose ACoS, CPC and CVR held>
 
-_Data notes: attribution window, accounts totalled, currency, coverage, SQP week and baseline._
+_Data notes: attribution window, accounts totalled, currency, coverage, brand names used, reference ACoS, terms under 10 clicks not judged, SQP week and baseline._
 ```
 
 Rank actions by dollars: wasted spend recovered first, then profitable sales gained.
