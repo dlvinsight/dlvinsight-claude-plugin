@@ -9,7 +9,7 @@
     {
       "name": "dlv-insight",
       "source": "./",
-      "description": "Amazon seller profit analytics from DLV Insight: the read-only DLV Insight connector and six analyst skills."
+      "description": "Ask Claude why your Amazon profit moved. Answers from settled data across every seller account, brand and marketplace."
     }
   ]
 }
