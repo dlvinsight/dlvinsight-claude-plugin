@@ -1,8 +1,8 @@
 {
   "name": "dlv-insight",
   "displayName": "DLV Insight",
-  "version": "0.1.4",
-  "description": "Amazon seller profit analytics in Claude. Read your DLV Insight data: P&L per product, ads and search terms, inventory, Buy Box, listing changes, customer value and account health. Six analyst skills set up your account and explain profit changes, audit PPC, find anomalies, check account health and value repeat buyers.",
+  "version": "0.1.5",
+  "description": "Ask Claude why your Amazon profit moved. Answers from settled data across every seller account, brand and marketplace.",
   "author": {
     "name": "DLV Insight",
     "url": "https://dlvinsight.com"

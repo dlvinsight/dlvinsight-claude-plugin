@@ -2,7 +2,24 @@
 
 # DLV Insight plugin for Claude
 
-DLV Insight is a profit analytics platform for Amazon sellers. This plugin connects Claude to your DLV Insight account. Claude can then read your P&L per product, ads, inventory, Buy Box, listing changes and account health, and answer questions such as "why did my profit drop last week?".
+**Built by Serhii Yaremenko, PhD, founder of DLV Insight.** Deputy CEO of an eight-figure Amazon and Shopify apparel brand. Former CEO of a five-brand Amazon portfolio: €12M a year across 16 marketplaces.
+
+Most sellers find a profit leak weeks late, in a spreadsheet. With DLV Insight you ask Claude: "Why did profit drop last week?" Claude answers from Amazon's settled transactions, product by product, across every account, brand and marketplace you run, in one currency. DLV Insight runs on 45+ Amazon seller accounts in 17 marketplaces, with $118M of settled sales in the last 12 months. Connect Amazon, and the first settled data arrives within minutes.
+
+Profit is built from Amazon's settled transactions. Fees and refunds are tied to the product and the day they belong to. DLV Insight also covers ads and search terms, stock across FBA and AWD, Buy Box, listing changes, customer value and account health.
+
+**Try asking:**
+
+- "Why did my profit drop last week, and which products drove it?"
+- "Which search terms spent money this month with no sales? What should I negate and what should I harvest?"
+- "What is on fire this morning across all my accounts?"
+- "Where did we lose the Buy Box this week, and what did it cost?"
+- "Is any account at risk on account health? What do I fix first?"
+- "What is a buyer of this product worth after 12 months, and what ACoS can the first order carry?"
+
+Read-only: Claude cannot change anything in DLV Insight or on Amazon. Claude sees only the organizations you are a member of. Some tools need an add-on module, such as Account Health.
+
+Start a free trial at [dlvinsight.com](https://dlvinsight.com).
 
 The plugin contains two parts:
 
@@ -55,6 +72,10 @@ Read the [DLV Insight Privacy Policy](https://app.dlvinsight.com/static/saas_pri
 Send an email to info@dlvinsight.com, or open an issue in this repository.
 
 Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [LinkedIn](https://www.linkedin.com/company/145559512), [Telegram](https://t.me/dlvinsight), [YouTube](https://youtube.com/@dlvinsight) and [X](https://x.com/dlvinsight).
+
+## About the developer
+
+DLV Insight is built by its founder, Serhii Yaremenko, PhD. Serhii runs Amazon and DTC operations as Deputy CEO of an eight-figure apparel brand that sells across 13 marketplaces. Before that, he spent four years as CEO of a five-brand Amazon portfolio: €12M a year across 16 marketplaces, a team of about 30, and two clean M&A due diligences. He holds a PhD in Computer Science (cybernetics) and builds AI tools for forecasting, reporting and daily operations. He built DLV Insight to see every account, brand and marketplace as one business.
 
 ## License
 
