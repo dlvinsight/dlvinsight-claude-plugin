@@ -56,4 +56,4 @@ Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [Telegram](ht
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright DLV Insight. All rights reserved. You may install and use the plugin with your DLV Insight account. See [LICENSE](LICENSE).
