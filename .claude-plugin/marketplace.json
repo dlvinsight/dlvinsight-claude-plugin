@@ -1,9 +1,11 @@
 {
   "name": "dlvinsight",
-  "description": "Plugins from DLV Insight, the Amazon seller profit analytics platform.",
   "owner": {
     "name": "DLV Insight",
     "url": "https://dlvinsight.com"
+  },
+  "metadata": {
+    "description": "Plugins from DLV Insight, the Amazon seller profit analytics platform."
   },
   "plugins": [
     {

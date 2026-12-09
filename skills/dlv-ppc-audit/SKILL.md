@@ -75,15 +75,9 @@ If it answers with no access, skip F, finish the rest of the audit, and say why 
 - No access to `"keyword_tracker"` (or it has expired): Keyword Tracker is an early-access module DLV Insight turns on for pilot organizations; it cannot be switched on from the organization settings. Tell the user to ask DLV Insight (info@dlvinsight.com) if they want it.
 - "needs access to the Amazon Ads module": the organization has Keyword Tracker but this user's seat has no Ads access. An admin of their organization in DLV Insight can grant it.
 
-## Step 3. Classify with the script
+## Step 3. Classify the search terms
 
-If code execution is available, save each raw `get_ads_search_term_report` response (one JSON per line or a JSON array) to `terms.json` and run:
-
-```
-python3 <this skill's folder>/scripts/search_terms.py terms.json --break-even-acos 0.25 --brand "acme,acme labs" [--min-clicks 15]
-```
-
-The script is in the `scripts/` folder next to this SKILL.md, not in the user's working folder. It sums each term over its campaigns, computes the account CVR, the non-branded reference ACoS and the typical CPC per match type. Then it prints the lists of B, harvest candidates, bid-down and bid-up exact terms, the branded total, and the no-sales spend. Sanity-check a few rows against the raw data before reporting. Without code execution, apply the same rules by hand.
+Sum each search term over all its campaign rows first. Then compute the account CVR, the non-branded reference ACoS and the typical CPC per match type, as `references/playbooks.md` defines them. Apply the rules there to get the lists of B, the harvest candidates, the bid-down and bid-up exact terms, the branded total and the no-sales spend. Check a few rows against the raw data before you report.
 
 ## Step 4. Answer
 

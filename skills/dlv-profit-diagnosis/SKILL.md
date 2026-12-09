@@ -54,11 +54,8 @@ Details: `references/data-notes.md`.
 
 ## Step 3. Profit bridge
 
-1. Save both raw `get_profit_summary` results as-is: `{"current": <window result>, "baseline": <baseline result>}` in `data.json`.
-2. If code execution is available, run:
-   `python3 <this skill's folder>/scripts/profit_bridge.py data.json`
-   The script is in the `scripts/` folder next to this SKILL.md, not in the user's working folder.
-   It prints sales, units, average price, the volume vs price split, every waterfall line's effect on profit, margins, TACOS and refund rate, and the reconciliation residuals. Without code execution, do the same math by hand with `references/metrics.md` and double-check it.
+1. Use both raw `get_profit_summary` results: the window and the baseline.
+2. Compute sales, units, average price, the volume vs price split, the effect of every waterfall line on profit, margins, TACOS, refund rate and the reconciliation residuals. The formulas are in `references/metrics.md`. Check the math a second time.
 3. The bridge must close: the listed effects plus the residual lines equal the net profit change. If they do not, you misread a field; fix it before answering.
 
 What `net_profit` is: GM3 = net sales − COGS − refunds − Amazon fees − promotions − advertising + other income (reimbursements, adjustments). Indirect expenses are not in the MCP. Waterfall, signs and field map: `references/metrics.md`.

@@ -1,7 +1,7 @@
 {
   "name": "dlv-insight",
   "displayName": "DLV Insight",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Ask Claude why your Amazon profit moved. Answers from settled data across every seller account, brand and marketplace.",
   "author": {
     "name": "DLV Insight",
@@ -23,9 +23,15 @@
     "analytics",
     "ecommerce"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/dlvinsight/dlvinsight-claude-plugin#readme",
   "supportUrl": "https://dlvinsight.com",
   "privacyPolicyUrl": "https://app.dlvinsight.com/static/saas_privacy_policy.html",
-  "termsOfServiceUrl": "https://app.dlvinsight.com/static/saas_terms_of_service.html"
+  "termsOfServiceUrl": "https://app.dlvinsight.com/static/saas_terms_of_service.html",
+  "mcpServers": {
+    "dlvinsight": {
+      "type": "http",
+      "url": "https://app.dlvinsight.com/mcp"
+    }
+  }
 }
