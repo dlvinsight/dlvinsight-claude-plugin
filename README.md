@@ -1,4 +1,4 @@
-![DLV Insight logo](assets/icon.png)
+![DLV Insight logo](.claude-plugin/icon.png)
 
 # DLV Insight plugin for Claude
 
@@ -60,7 +60,7 @@ If you already added the connector with `claude mcp add dlvinsight ...`, remove 
 - **Network.** The plugin connects only to `https://app.dlvinsight.com/mcp` and to the DLV Insight sign-in service at `clerk.dlvinsight.com`. It uses OAuth 2.0. The plugin stores no password or API key.
 - **Data that Claude receives.** The tools send your organization's analytics data into the Claude conversation: sales, fees, costs, profit, ads, stock and listing data. A tool returns only data of the organizations that you are a member of and that you selected at sign-in.
 - **Data that DLV Insight records.** For each tool call, DLV Insight records the tool name, the user, the organization, the OAuth client, the seller accounts, the length of the date range, the duration and the result status. DLV Insight does not record your prompts or Claude's answers.
-- **Local scripts.** Two skills contain a Python script (`scripts/profit_bridge.py`, `scripts/search_terms.py`). Claude runs a script only on your machine, on JSON from the tools. The scripts make no network calls and write no files.
+- **No scripts.** The plugin contains only Markdown skills and JSON settings. It runs no code on your machine.
 - **No hooks.** The plugin installs no hooks and changes no Claude settings.
 
 ## Privacy
