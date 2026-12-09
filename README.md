@@ -2,7 +2,7 @@
 
 # DLV Insight plugin for Claude
 
-**Built by Serhii Yaremenko, PhD, founder of DLV Insight.** Deputy CEO of an eight-figure Amazon and Shopify apparel brand. Former CEO of a five-brand Amazon portfolio: €12M a year across 16 marketplaces.
+**Built by Serhii Yaremenko, PhD, founder of DLV Insight.** Seasoned Amazon operator: Deputy CEO of an eight-figure Amazon and Shopify apparel brand, and four years as CEO of a five-brand Amazon portfolio across 16 marketplaces.
 
 Most sellers find a profit leak weeks late, in a spreadsheet. With DLV Insight you ask Claude: "Why did profit drop last week?" Claude answers from Amazon's settled transactions, product by product, across every account, brand and marketplace you run, in one currency. DLV Insight runs on 45+ Amazon seller accounts in 17 marketplaces, with $118M of settled sales in the last 12 months. Connect Amazon, and the first settled data arrives within minutes.
 
@@ -75,7 +75,7 @@ Follow DLV Insight on [Facebook](https://facebook.com/dlvinsight), [LinkedIn](ht
 
 ## About the developer
 
-DLV Insight is built by its founder, Serhii Yaremenko, PhD. Serhii runs Amazon and DTC operations as Deputy CEO of an eight-figure apparel brand that sells across 13 marketplaces. Before that, he spent four years as CEO of a five-brand Amazon portfolio: €12M a year across 16 marketplaces, a team of about 30, and two clean M&A due diligences. He holds a PhD in Computer Science (cybernetics) and builds AI tools for forecasting, reporting and daily operations. He built DLV Insight to see every account, brand and marketplace as one business.
+DLV Insight is built by its founder, Serhii Yaremenko, PhD. Serhii runs Amazon and DTC operations as Deputy CEO of an eight-figure apparel brand that sells across 13 marketplaces. Before that, he led a five-brand Amazon portfolio as CEO for four years: 16 marketplaces, a team of about 30, and two clean M&A due diligences. He holds a PhD in Computer Science (cybernetics) and builds AI tools for forecasting, reporting and daily operations. He built DLV Insight to see every account, brand and marketplace as one business.
 
 ## License
 
