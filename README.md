@@ -23,7 +23,7 @@ Start a free trial at [dlvinsight.com](https://dlvinsight.com).
 
 The plugin contains two parts:
 
-1. **The DLV Insight connector.** It is a remote MCP server at `https://app.dlvinsight.com/mcp`. All of its tools are read-only. They cannot change data in DLV Insight or on Amazon.
+1. **The DLV Insight connector.** It is a remote MCP server at `https://app.dlvinsight.com/mcp`. All of its tools read data, except `propose_ads_edits`. That tool only saves proposed ads changes in DLV Insight. A person must approve each change in the DLV Insight app before it goes to Amazon. No tool changes data on Amazon directly.
 2. **Six skills.** Each skill is an analyst playbook that uses the connector tools.
 
 | Skill | What it does |
